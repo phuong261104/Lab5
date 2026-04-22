@@ -1,0 +1,16 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: notification-service
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discoverserver:8761/eureka/
+
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://discoverserver:8761/eureka/
+

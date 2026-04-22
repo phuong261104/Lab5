@@ -1,0 +1,36 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:h2:mem:orderdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+
+# Feign Client URLs
+payment-service:
+  url: http://localhost:8084
+notification-service:
+  url: http://localhost:8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discoverserver:8761/eureka/
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discoverserver:8761/eureka/
+

@@ -1,0 +1,87 @@
+version: "3.8"
+services:
+  discoverserver:
+    build:
+      context: .
+      dockerfile: discoverserver/Dockerfile
+    ports:
+      - "8761:8761"
+    networks:
+      - lab5-network
+
+  apigateway:
+    build:
+      context: .
+      dockerfile: apigateway/Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - lab5-network
+    depends_on:
+      - discoverserver
+      - user-service
+      - food-service
+  #      - order-service
+  #      - payment-service
+  #      - notification-service
+
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    ports:
+      - "8081:8081"
+    networks:
+      - lab5-network
+    depends_on:
+      - discoverserver
+
+  food-service:
+    build:
+      context: .
+      dockerfile: food-service/Dockerfile
+    ports:
+      - "8082:8082"
+    networks:
+      - lab5-network
+    depends_on:
+      - discoverserver
+
+#  order-service:
+#    build:
+#      context: .
+#      dockerfile: order-service/Dockerfile
+#    ports:
+#      - "8083:8083"
+#    networks:
+#      - lab5-network
+#    depends_on:
+#      - discoverserver
+#      - payment-service
+#      - notification-service
+#
+#  payment-service:
+#    build:
+#      context: .
+#      dockerfile: payment-service/Dockerfile
+#    ports:
+#      - "8084:8084"
+#    networks:
+#      - lab5-network
+#    depends_on:
+#      - discoverserver
+#
+#  notification-service:
+#    build:
+#      context: .
+#      dockerfile: notification-service/Dockerfile
+#    ports:
+#      - "8085:8085"
+#    networks:
+#      - lab5-network
+#    depends_on:
+#      - discoverserver
+
+networks:
+  lab5-network:
+    driver: bridge

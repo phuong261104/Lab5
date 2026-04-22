@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: apigateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - JwtHeaderFilter
+        - id: user-service-public
+          uri: lb://user-service
+          predicates:
+            - Path=/api/public/**
+        - id: food-service
+          uri: lb://food-service
+          predicates:
+            - Path=/foods/**
+          filters:
+            - JwtHeaderFilter
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/orders/**
+          filters:
+            - JwtHeaderFilter
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/payments/**
+          filters:
+            - JwtHeaderFilter
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+          filters:
+            - JwtHeaderFilter
+
+jwt:
+  secret: Lab5SuperSecretKeyForJWTTokenGeneration2026SpringBoot
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discoverserver:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.security: DEBUG
